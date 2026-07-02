@@ -1,0 +1,568 @@
+---
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    scrollable: true
+    center: false
+    transition: fade
+    footer: "PPIU - Sothearith Min"
+execute:
+  echo: false
+  warning: false
+---
+
+
+# Introduction to Big Data
+
+## A Theoretical Foundation
+
+---
+
+## Why Are We Here?
+
+- Data is growing **faster than ever**.
+- A single day of global internet activity generates **exabytes** of data.
+- Organizations are drowning in data they **cannot process** with traditional tools.
+- Understanding **why** Big Data exists is the first step toward solving it.
+
+---
+
+## What Does "Big Data" Really Mean?
+
+Big Data is **not just a large file**. It represents a fundamental shift in:
+
+- **Scale** — the amount of data far exceeds traditional systems' capacity
+- **Complexity** — diverse formats and sources converge
+- **Speed** — data arrives continuously, not in batches
+- **Challenges** — storage, processing, analysis, and decision-making become exponentially harder
+
+---
+
+## The Evolution of Data
+
+```
+1990s:        Kilobytes → Megabytes
+              (Personal computers, early internet)
+
+2000s:        Gigabytes → Terabytes
+              (Social media, e-commerce emerges)
+
+2010s:        Terabytes → Petabytes
+              (Mobile revolution, cloud storage)
+
+2020s+:       Petabytes → Exabytes → Zettabytes
+              (IoT, AI, real-time analytics everywhere)
+```
+
+---
+
+## Why Traditional Systems Break Down
+
+Traditional databases and tools were designed for **controlled, structured data** arriving in **predictable patterns**.
+
+**The problem:** Big Data violates all three assumptions.
+
+- **Scale overwhelm** — data exceeds RAM, disk, and processing capacity
+- **Speed mismatch** — systems expect batch jobs, not continuous streams
+- **Format chaos** — structured, semi-structured, and unstructured data mixed together
+
+---
+
+# The 3 Vs of Big Data
+
+---
+
+## V1 — Volume
+
+### The Size Problem
+
+**Definition:** The sheer *amount* of data exceeds traditional storage and memory capacity.
+
+---
+
+## Volume — Real-World Examples
+
+| Organization | Data Scale | Problem |
+|--------------|-----------|---------|
+| **Facebook** | 500 TiB/day | Billions of posts, photos, videos stored and indexed |
+| **Google** | 20+ PiB/day | Web crawling, search indexing, YouTube uploads |
+| **Netflix** | Multiple PiB | Viewing history, recommendations for 230M+ users |
+| **Genomics Lab** | 1-2 TiB/run | DNA sequencing generates massive raw data files |
+| **Stock Exchange** | Millions of ticks/second | High-frequency trading data |
+
+---
+
+## Why Volume Matters
+
+```
+Traditional Data Processing:
+┌─────────────────┐
+│   Load in RAM   │  ← Assumption: file fits in memory
+│   Process       │
+│   Write result  │
+└─────────────────┘
+
+Big Data Volume Problem:
+┌─────────────────────────────────┐
+│ File size: 500 GB               │
+│ Available RAM: 16 GB            │  ← CRASH!
+└─────────────────────────────────┘
+```
+
+---
+
+## Storage Implications of Volume
+
+- **Single machine cannot hold it** → Need **distributed storage**
+  - HDFS (Hadoop Distributed File System)
+  - Cloud storage (S3, GCS, Azure Blob)
+  - Data lakes and warehouses
+
+- **Traditional databases too slow** → Need **specialized architectures**
+  - Columnar storage (Parquet, ORC)
+  - NoSQL systems (MongoDB, Cassandra)
+  - Data warehouses (Snowflake, BigQuery)
+
+---
+
+## V2 — Velocity
+
+### The Speed Problem
+
+**Definition:** The *rate* at which data is generated and must be processed is too fast for traditional batch systems.
+
+---
+
+## Velocity — Real-World Examples
+
+| Source | Speed | Challenge |
+|--------|-------|-----------|
+| **Stock Market** | 10,000+ ticks/second | Detect patterns in milliseconds |
+| **Social Media** | 500+ posts/second | Real-time trending, spam detection |
+| **IoT Sensors** | Millions/second | Temperature, location, health monitoring |
+| **Server Logs** | Continuous stream | Anomaly detection, capacity planning |
+| **Credit Card** | Thousands/second | Fraud detection in real-time |
+
+---
+
+## Batch vs. Real-Time Processing
+
+### Traditional Batch Processing
+```
+Data → Collect → Run Nightly Job → Store Results
+(24 hour delay acceptable for reports)
+```
+
+### Real-Time Stream Processing
+```
+Data Stream → Process Immediately → Detect & Act
+(milliseconds matter for fraud, anomalies, alerts)
+```
+
+---
+
+## Velocity Challenges
+
+1. **Cannot wait for a nightly job** — decisions must happen now
+2. **Systems get overwhelmed** — arrival rate > processing capacity
+3. **Data never stops coming** — no clear start/end point
+4. **Memory fills up** — can't store everything while processing
+
+---
+
+## Processing Paradigms for Velocity
+
+- **Batch Processing** — traditional, suited for periodic analysis (Spark Batch)
+- **Stream Processing** — real-time, suited for continuous data (Apache Kafka, Spark Streaming)
+- **Micro-batching** — compromise between batch and streaming (Structured Streaming)
+- **Lambda Architecture** — hybrid approach combining batch + stream layers
+
+---
+
+## V3 — Variety
+
+### The Format Problem
+
+**Definition:** Data comes in *many formats* and *many structures*, making unified processing difficult.
+
+---
+
+## The Three Data Types
+
+| Type | Structure | Examples | Challenge |
+|------|-----------|----------|-----------|
+| **Structured** | Fixed schema, rows & columns | SQL tables, CSV files, Excel | Easy to query, but limited flexibility |
+| **Semi-structured** | Partial schema, hierarchical | JSON, XML, Parquet, logs | Some schema, complex nesting |
+| **Unstructured** | No schema, free-form | Images, audio, video, text, PDFs | Requires ML/NLP to extract meaning |
+
+---
+
+## Variety — Real-World Examples
+
+A single analytics pipeline might need to combine:
+
+```
+Customer Database (SQL)
+    ↓
+    ├─→ Purchase history (JSON from API)
+    ├─→ Social media sentiment (text, NLP)
+    ├─→ Website clickstream (logs, semi-structured)
+    ├─→ Product images (unstructured)
+    ├─→ GPS coordinates (semi-structured)
+    └─→ Customer service transcripts (text)
+    
+Result: Unified customer profile
+```
+
+---
+
+## Variety Challenges
+
+1. **No universal schema** — each source has different structure
+2. **Type mismatches** — SQL database ≠ JSON API ≠ image blob
+3. **Data quality varies** — some sources are clean, others are messy
+4. **Integration overhead** — must transform and normalize everything
+5. **Traditional relational databases struggle** — designed for single schema
+
+---
+
+## Solutions for Variety
+
+- **Data lakes** — store everything in raw form, structure on read (Hadoop HDFS)
+- **ETL pipelines** — Transform data before loading (Apache Airflow, dbt)
+- **Semi-structured databases** — flexible schemas (MongoDB, Cassandra)
+- **Data warehouses** — pre-structured for analytics (Snowflake, BigQuery)
+
+---
+
+# The 3 Vs in Combination
+
+---
+
+## When All Three Collide
+
+Most real-world Big Data challenges involve **all three Vs simultaneously**.
+
+```
+Example: Netflix Recommendation System
+
+Volume:    Petabytes of viewing history, preferences
+           (millions of users × millions of titles)
+
+Velocity:  Real-time recommendations as users watch,
+           instant feedback when user rates content
+
+Variety:   User clicks (logs)
+           Video metadata (structured)
+           User profiles (semi-structured)
+           Sentiment from reviews (text)
+           Thumbnail images (unstructured)
+```
+
+---
+
+## Impact of the 3 Vs on System Design
+
+| Scenario | Primary Challenge | Solution Needed |
+|----------|------------------|-----------------|
+| High **Volume** only | Storage & memory | Distributed storage, parallel processing |
+| High **Velocity** only | Throughput & latency | Stream processing, message queues |
+| High **Variety** only | Schema integration | Flexible databases, ETL pipelines |
+| All three | Everything | Complete big data platform (distributed compute + storage + flexibility) |
+
+---
+
+# Why Existing Tools Fail
+
+---
+
+## The Limitations of Traditional Tools
+
+### Pandas (Python)
+- Loads **entire dataset into RAM** on single machine
+- Single CPU core by default
+- Great for: < 2 GB datasets, exploration, prototyping
+- Fails at: anything larger, anything distributed
+
+### Relational Databases (SQL Server, PostgreSQL)
+- Designed for ACID compliance and transactions
+- Not optimized for analytical queries on huge datasets
+- Struggle with unstructured data
+- Expensive to scale horizontally
+
+### Excel / Google Sheets
+- Practical limit: ~1 million rows
+- No distributed processing
+- Cannot handle streaming data
+
+---
+
+## The "Hadoop Question": Why Not Just Buy Bigger Hardware?
+
+You could, but:
+
+1. **Scaling vertically is expensive** (diminishing returns)
+2. **Single machine still has limits** (physics)
+3. **No fault tolerance** (one machine fails = complete failure)
+4. **Cannot parallelize** (one CPU core processes sequentially)
+
+**Better approach:** Scale *horizontally* — add more machines, divide the work.
+
+---
+
+# The Big Data Technology Landscape
+
+---
+
+## The Modern Data Stack
+
+Big Data solutions typically involve **multiple specialized tools**:
+
+```
+Data Sources
+    ↓
+┌─────────────────────────────────────┐
+│ INGESTION LAYER                     │
+│ (Kafka, AWS Kinesis, Google Pub/Sub)│
+└─────────────────────────────────────┘
+    ↓
+┌─────────────────────────────────────┐
+│ STORAGE LAYER                       │
+│ (HDFS, S3, Data Lakes)              │
+└─────────────────────────────────────┘
+    ↓
+┌─────────────────────────────────────┐
+│ PROCESSING LAYER                    │
+│ (Spark, Flink, Beam)                │
+└─────────────────────────────────────┘
+    ↓
+┌─────────────────────────────────────┐
+│ ANALYTICS & ML LAYER                │
+│ (Data Warehouses, ML frameworks)    │
+└─────────────────────────────────────┘
+    ↓
+Applications & Insights
+```
+
+---
+
+## Key Tools in the Ecosystem
+
+### **Storage**
+- **HDFS** — Hadoop Distributed File System (open-source, on-premise)
+- **S3 / Cloud Storage** — Amazon, Google, Azure cloud storage
+- **Data Lakes** — unstructured raw data storage with metadata
+
+### **Processing**
+- **Spark** — in-memory distributed processing (batch + streaming)
+- **Flink** — true stream processing engine
+- **MapReduce** — the original distributed processing (now rarely used)
+
+### **Streaming**
+- **Apache Kafka** — event streaming platform
+- **AWS Kinesis** — managed streaming service
+
+---
+
+## Key Tools (continued)
+
+### **Workflow & Orchestration**
+- **Apache Airflow** — DAG-based workflow scheduling
+- **Prefect / Dagster** — modern alternatives to Airflow
+- **dbt** — data transformation and modeling
+
+### **Analytics & Warehousing**
+- **Snowflake** — cloud data warehouse (SQL-based)
+- **BigQuery** — Google's managed analytics platform
+- **Redshift** — Amazon's data warehouse
+- **Presto / Trino** — SQL query engines across data sources
+
+---
+
+## Where Does Each Tool Live?
+
+```
+BATCH PROCESSING
+├─ Pandas           ← Single machine, < 5 GB
+├─ Dask / Polars    ← Single machine, 5–50 GB
+└─ Apache Spark     ← Distributed cluster, any size
+
+STREAM PROCESSING
+├─ Apache Kafka     ← Event ingestion
+├─ Spark Streaming  ← Micro-batch processing
+└─ Apache Flink     ← True streaming
+
+DATA STORAGE
+├─ HDFS             ← Distributed file system
+├─ Cloud Storage    ← S3, GCS, etc.
+└─ Data Warehouses  ← Snowflake, BigQuery, etc.
+
+ORCHESTRATION
+├─ Apache Airflow   ← Workflow scheduling
+└─ dbt              ← Data transformation
+```
+
+---
+
+# Decision Framework: When to Use What
+
+---
+
+## Tool Selection by Data Size
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ < 5 GB: Use PANDAS                                           │
+│ ├─ Fits in laptop RAM                                        │
+│ ├─ Single machine sufficient                                 │
+│ └─ Great for exploration & prototyping                       │
+├──────────────────────────────────────────────────────────────┤
+│ 5–50 GB: Use DASK, POLARS, or single-machine SPARK          │
+│ ├─ Too big for Pandas comfort                                │
+│ ├─ Still fits on local disk                                  │
+│ └─ Drop-in Pandas replacements available                     │
+├──────────────────────────────────────────────────────────────┤
+│ > 50 GB: Use SPARK or Distributed System                     │
+│ ├─ Needs cluster (multiple machines)                         │
+│ ├─ True parallelism required                                 │
+│ └─ Managed services (BigQuery, Snowflake, Redshift)          │
+└──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Tool Selection by Problem Type
+
+| Problem | Best Tool | Reason |
+|---------|-----------|--------|
+| **One-time exploratory analysis** | Pandas | Fast to write, good for discovery |
+| **Repeatable ETL pipeline** | Apache Spark + Airflow | Scalable, schedulable |
+| **Real-time decision making** | Kafka + Spark Streaming | Low-latency, event-driven |
+| **SQL analytics at scale** | Snowflake / BigQuery | SQL interface, managed |
+| **Machine learning at scale** | Spark MLlib + cloud ML | Distributed training |
+| **Data warehousing** | Snowflake / Redshift | Optimized for analytics |
+
+---
+
+## The Journey Progression
+
+```
+Beginner Data Analyst
+    ↓ (too many rows)
+Learn Pandas deeply
+    ↓ (still not enough)
+Discover Dask / Polars
+    ↓ (growing company, shared data)
+Adopt managed warehouse (BigQuery, Snowflake)
+    ↓ (real-time requirements emerge)
+Add streaming layer (Kafka)
+    ↓ (heavy ETL, complex pipelines)
+Implement orchestration (Airflow, dbt)
+    ↓ (specialized use cases)
+Deploy Spark cluster for specific workloads
+```
+
+---
+
+# The Bigger Picture: Why Big Data Matters
+
+---
+
+## Why Organizations Care About Big Data
+
+1. **Competitive Advantage** — data-driven insights beat intuition
+   - Example: Netflix predicts what you'll watch before you know
+   
+2. **Risk Management** — detect problems at scale
+   - Example: Fraud detection catches illegal transactions instantly
+   
+3. **Customer Understanding** — unify fragmented data
+   - Example: 360° customer view from multiple sources
+   
+4. **Operational Efficiency** — optimize processes at massive scale
+   - Example: Uber dynamically prices fares based on real-time demand
+
+---
+
+## The Data-Driven Organization
+
+Organizations that master Big Data typically:
+
+- **Democratize data access** — anyone can query, not just data engineers
+- **Reduce time-to-insight** — minutes, not days
+- **Enable experimentation** — test hypotheses quickly at scale
+- **Build data culture** — decisions backed by data, not intuition
+- **Scale engineering** — one person manages petabytes instead of gigabytes
+
+---
+
+## But Big Data Is Also Hard
+
+- **Expensive** — storage, compute, talent are costly
+- **Complex** — many moving parts, steep learning curve
+- **Requires discipline** — garbage in = garbage out (multiplied)
+- **Organizational burden** — requires data governance, quality processes
+- **Security concern** — more data = bigger attack surface
+
+---
+
+# Summary: The Three Vs Recap
+
+---
+
+## What We've Learned
+
+### **Volume**
+- Data is *too large* for single machines
+- Requires distributed storage and parallel processing
+- Solutions: Hadoop HDFS, cloud storage, distributed databases
+
+### **Velocity**
+- Data arrives *too fast* for batch processing
+- Requires real-time or near-real-time processing
+- Solutions: Stream processing (Kafka, Spark Streaming, Flink)
+
+### **Variety**
+- Data comes in *too many formats*
+- Requires flexible schemas and integration layers
+- Solutions: Data lakes, ETL pipelines, flexible databases
+
+---
+
+## Key Takeaways
+
+1. **Big Data is a problem of scale, speed, and format** — not just file size
+2. **Traditional tools break down** — Pandas, Excel, single-server databases fail
+3. **The solution requires distributed systems** — spread work across machines
+4. **The tool landscape is diverse** — no single "Big Data" solution
+5. **Understanding the 3 Vs helps you choose** the right architecture for your problem
+
+---
+
+## What's Next
+
+In upcoming sessions:
+
+- **Apache Spark** — how distributed processing works in practice
+- **Streaming architectures** — building real-time pipelines
+- **Data warehousing** — designing analytics platforms
+- **ML at scale** — training models on massive datasets
+- **Practical implementations** — hands-on with real tools
+
+---
+
+## Resources
+
+- [Berkeley Big Data Course](https://www.edx.org/course/big-data-analysis-with-scala-and-spark)
+- [Databricks Blog](https://databricks.com/blog)
+- [The 3 Vs of Big Data — IBM](https://www.ibm.com/topics/big-data)
+- [Modern Data Stack Overview](https://moderndatastack.xyz/)
+
+---
+
+## Thank You! {.center}
+
+**Questions?**
+
+---

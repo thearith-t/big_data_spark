@@ -1,0 +1,205 @@
+/*-- scss:defaults --*/
+
+// Fonts — Trebuchet MS throughout
+$font-family-sans-serif: "Trebuchet MS", "Trebuchet", sans-serif !default;
+$font-family-monospace:  "Courier New", monospace !default;
+$presentation-font-size-root: 32px;
+$presentation-line-height: 1.5;
+
+// Color palette — soft blue background, navy text, blue accents
+$body-bg:       #f5f9ff;
+$body-color:    #122844;
+$link-color:    #1a5fd0;
+$selection-bg:  #c7ddff;
+
+$heading-color: #0b3d91;
+$heading-font:  "Trebuchet MS", "Trebuchet", sans-serif;
+
+// Reusable blues
+$blue-deep:  #0b3d91;
+$blue-mid:   #1a5fd0;
+$blue-soft:  #e7f0ff;
+$blue-line:  #b9d2f6;
+
+/*-- scss:rules --*/
+
+// Slide base
+.reveal {
+  font-family: "Trebuchet MS", "Trebuchet", sans-serif;
+  background: #f5f9ff;
+  color: #122844;
+}
+
+// Headings
+.reveal h1, .reveal h2 {
+  font-family: "Trebuchet MS", "Trebuchet", sans-serif;
+  font-weight: 700;
+  color: #0b3d91;
+  letter-spacing: -0.01em;
+}
+
+.reveal h1 { font-size: 2.2em; }
+.reveal h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.6em;
+  border-bottom: 2px solid #b9d2f6;
+  padding-bottom: 0.2em;
+}
+.reveal h3 {
+  font-size: 1.15em;
+  color: #1a5fd0;
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+// Section title slides (Part 1 / Part 2 / Part 3)
+.reveal .center h1 {
+  font-size: 3em;
+  color: #0b3d91;
+}
+
+.reveal .center h2 {
+  color: #1a5fd0;
+  border-bottom: none;
+  padding-bottom: 0;
+  font-size: 1.2em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+// Title slide
+.reveal .title-slide {
+  text-align: center;
+}
+
+// Strong / bold
+.reveal strong {
+  color: #0b3d91;
+  font-weight: 700;
+}
+
+// Code blocks
+.reveal pre {
+  background: #eef4fe;
+  border: 1px solid #d4e3fb;
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 0.72em;
+}
+
+.reveal code {
+  font-family: "Courier New", monospace;
+  color: #0b3d91;
+  background: rgba(26, 95, 208, 0.10);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.reveal pre code {
+  background: transparent;
+  color: #122844;
+  padding: 0;
+}
+
+// Output
+.reveal .cell-output {
+  margin-top: 0.7em;
+}
+
+.reveal .cell-output pre {
+  background: #e3edfb;
+  border: none;
+  color: #122844;
+}
+
+// Callout boxes
+.reveal .callout {
+  border-radius: 6px;
+  font-size: 0.82em;
+  border: 0.5px solid;
+}
+
+.reveal .callout-note {
+  background: rgba(26, 95, 208, 0.06);
+  border-color: rgba(26, 95, 208, 0.35);
+  color: #122844;
+}
+
+.reveal .callout-tip {
+  background: rgba(11, 61, 145, 0.07);
+  border-color: rgba(11, 61, 145, 0.40);
+  color: #122844;
+}
+
+.reveal .callout-important {
+  background: rgba(11, 61, 145, 0.12);
+  border-color: rgba(11, 61, 145, 0.55);
+  color: #0b3d91;
+}
+
+.reveal .callout-warning {
+  background: rgba(26, 95, 208, 0.08);
+  border-color: rgba(26, 95, 208, 0.40);
+  color: #122844;
+}
+
+// Lists
+.reveal ul, .reveal ol {
+  margin-left: 1.2em;
+  line-height: 1.7;
+}
+
+.reveal ul li::marker { color: #1a5fd0; }
+.reveal ol li::marker { color: #1a5fd0; font-weight: 700; }
+
+// Footer
+.reveal .footer {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.5em;
+  color: rgba(11, 61, 145, 0.55);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+// Slide number
+.reveal .slide-number {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.5em;
+  background: transparent;
+  color: rgba(11, 61, 145, 0.5);
+}
+
+// Columns
+.reveal .columns {
+  gap: 2em;
+}
+
+// Horizontal rule
+.reveal hr {
+  border-color: rgba(26, 95, 208, 0.25);
+}
+
+// Table
+.reveal table {
+  font-size: 0.8em;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.reveal table th {
+  background: #0b3d91;
+  color: #ffffff;
+  padding: 6px 12px;
+  text-align: left;
+  border-bottom: 1.5px solid #0b3d91;
+}
+
+.reveal table td {
+  padding: 5px 12px;
+  border-bottom: 0.5px solid rgba(26, 95, 208, 0.18);
+  color: #122844;
+}
+
+.reveal table tr:nth-child(even) td {
+  background: rgba(26, 95, 208, 0.05);
+}
